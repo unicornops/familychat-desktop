@@ -14,9 +14,9 @@ not apply here.
 <!-- zed-pin:start -->
 | | |
 | --- | --- |
-| Zed release tag | [`v1.27.0`](https://github.com/zed-industries/zed/releases/tag/v1.27.0) |
-| Commit | [`c84af5b99cbc366d675064e52b23664a015b6e35`](https://github.com/zed-industries/zed/commit/c84af5b99cbc366d675064e52b23664a015b6e35) |
-| Released | 2026-11-04 |
+| Zed release tag | [`v1.30.2`](https://github.com/zed-industries/zed/releases/tag/v1.30.2) |
+| Commit | [`610ea4b8de1c6e887f03563f067278002f41256e`](https://github.com/zed-industries/zed/commit/610ea4b8de1c6e887f03563f067278002f41256e) |
+| Released | 2026-11-25 |
 | Rust toolchain (Zed's `rust-toolchain.toml`) | `1.98.1` |
 <!-- zed-pin:end -->
 
