@@ -39,8 +39,8 @@ getrandom = "0.4"
 # GPUI is a git dependency on Zed pinned to a stable release tag (ADR 0002,
 # docs/upstream/zed.md), never the crates.io `gpui` crate. The weekly
 # `zed-upstream` workflow moves both lines; keep them on the same tag.
-gpui = { git = "https://github.com/zed-industries/zed", tag = "v1.27.0" }
-gpui_platform = { git = "https://github.com/zed-industries/zed", tag = "v1.27.0", default-features = false, features = ["font-kit", "wayland", "x11"] }
+gpui = { git = "https://github.com/zed-industries/zed", tag = "v1.30.2" }
+gpui_platform = { git = "https://github.com/zed-industries/zed", tag = "v1.30.2", default-features = false, features = ["font-kit", "wayland", "x11"] }
 # Secrets live only in the OS keychain (PLAN.md, section 5.4): the macOS
 # login keychain, Windows Credential Manager and the Secret Service on
 # Linux. The version and features Zmail uses; 4.x is to be evaluated for
@@ -128,6 +128,6 @@ unwrap_used = "deny"
 # cover crates this build does not compile. The `zed-upstream` workflow
 # re-syncs these revisions from the pinned tag.
 [patch.crates-io]
-async-task = { git = "https://github.com/zed-industries/async-task.git", rev = "015845a19fc31752c02367567d3b8900a406f9da" }
+async-task = { git = "https://github.com/smol-rs/async-task", rev = "41fd3359c75e221bd8b187a8ee361aa309c1714c" }
 calloop = { git = "https://github.com/zed-industries/calloop", rev = "3759371fee14c40066d64777e2a36b6ffcc22590" }
 khronos-egl = { git = "https://github.com/zed-industries/khronos-egl", rev = "42214b36347b108fd9630ca6254b96dde59e04fe" }
