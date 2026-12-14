@@ -14,10 +14,10 @@ not apply here.
 <!-- zed-pin:start -->
 | | |
 | --- | --- |
-| Zed release tag | [`v1.27.0`](https://github.com/zed-industries/zed/releases/tag/v1.27.0) |
-| Commit | [`c84af5b99cbc366d675064e52b23664a015b6e35`](https://github.com/zed-industries/zed/commit/c84af5b99cbc366d675064e52b23664a015b6e35) |
-| Released | 2026-11-04 |
-| Rust toolchain (Zed's `rust-toolchain.toml`) | `1.98.1` |
+| Zed release tag | [`v1.32.0`](https://github.com/zed-industries/zed/releases/tag/v1.32.0) |
+| Commit | [`53049128656d3c46bf910399794d78b2ae83c10e`](https://github.com/zed-industries/zed/commit/53049128656d3c46bf910399794d78b2ae83c10e) |
+| Released | 2026-12-09 |
+| Rust toolchain (Zed's `rust-toolchain.toml`) | `1.100.0` |
 <!-- zed-pin:end -->
 
 The table between the `zed-pin` markers is rewritten by
