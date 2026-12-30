@@ -177,7 +177,7 @@ pub(crate) fn qr_modules(data: &QrCodeData) -> Result<QrModules, QrLoginError> {
 fn rendezvous(data: &QrCodeData) -> Option<&Url> {
     match data.intent_data() {
         QrCodeIntentData::Msc4108 { rendezvous_url, .. } => Some(rendezvous_url),
-        QrCodeIntentData::Msc4388 { base_url, .. } => Some(base_url),
+        QrCodeIntentData::Msc4388 { base_url, .. } => Some(base_url.as_url()),
     }
 }
 
@@ -316,7 +316,7 @@ impl AccountManager {
             &passphrase.to_hex(),
             &self.config,
         )
-        .sliding_sync_version_builder(VersionBuilder::DiscoverNative)
+        .sliding_sync_version_builder(VersionBuilder::DiscoverUnstable)
         .build()
         .await
         .map_err(|error| match Failure::from_build(&error) {

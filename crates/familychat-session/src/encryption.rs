@@ -489,7 +489,7 @@ pub(crate) async fn reset_identity(
         }
     };
     let session = match handle.auth_type() {
-        CrossSigningResetAuthType::Uiaa(uiaa) => uiaa.session.clone(),
+        CrossSigningResetAuthType::Uiaa(uiaa) => Some(uiaa.session().to_owned()),
         CrossSigningResetAuthType::OAuth(_) => {
             return Err(SessionError::Failed(
                 wording::RESET_NEEDS_BROWSER.to_owned(),
@@ -501,7 +501,7 @@ pub(crate) async fn reset_identity(
     };
     let auth = password_auth(&user_id, &password, session);
     drop(password);
-    match handle.reset(Some(auth)).await {
+    match handle.reset(auth).await {
         Ok(()) => {
             info!("reset the account's identity with the password");
             Ok(AuthOutcome::Done)

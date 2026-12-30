@@ -33,6 +33,7 @@ use familychat_core::media::{DecodedImage, MediaError, MediaInfo};
 use familychat_security::images::{TIMELINE_IMAGE_LIMITS, decode_image};
 use matrix_sdk::{
     BoxFuture, Client,
+    config::RequestConfig,
     media::{MediaFetcher, MediaFormat, MediaRequestParameters, MediaThumbnailSettings},
     ruma::{
         MxcUri, UInt,
@@ -181,6 +182,22 @@ impl MediaFetcher for AuthenticatedMediaFetcher {
         client: &'a Client,
         request: &'a MediaRequestParameters,
     ) -> BoxFuture<'a, Result<Vec<u8>, matrix_sdk::Error>> {
+        Box::pin(async move {
+            self.fetch(client, request)
+                .await
+                .map_err(FetchError::into_sdk)
+        })
+    }
+
+    fn fetch_media_content_with_config<'a>(
+        &'a self,
+        client: &'a Client,
+        request: &'a MediaRequestParameters,
+        _request_config: RequestConfig,
+    ) -> BoxFuture<'a, Result<Vec<u8>, matrix_sdk::Error>> {
+        // The fetcher enforces its own timeout ([`DOWNLOAD_TIMEOUT`]) and
+        // byte cap on every download, which are stricter than the SDK's
+        // request defaults, so the SDK's `RequestConfig` is not applied.
         Box::pin(async move {
             self.fetch(client, request)
                 .await

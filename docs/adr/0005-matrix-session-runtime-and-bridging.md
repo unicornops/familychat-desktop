@@ -23,10 +23,10 @@ corrupt the device's keys.
 
 ### Versions and features
 
-`matrix-sdk` and `matrix-sdk-ui` are pinned to `=0.19.1` (with
-`matrix-sdk-store-encryption =0.19.1` and `ruma =0.17.2`, the ruma they
+`matrix-sdk` and `matrix-sdk-ui` are pinned to `=0.20.1` (with
+`matrix-sdk-store-encryption =0.20.1` and `ruma =0.18.0`, the ruma they
 use), and move together (Dependabot's `matrix` group). They use the
-reqwest 0.13 and rusqlite 0.40 lines already in the lock. Features, with
+reqwest 0.13 and rusqlite 0.41 lines already in the lock. Features, with
 the defaults off:
 
 | Crate | Features | Why |
@@ -39,11 +39,15 @@ devices' key requests automatically is left to verification and key
 backup (Phase 8). `ruma` is used without features, for its identifiers
 only.
 
-Two policy changes come with the SDK: `BSL-1.0` (xxhash-rust, through
-growable-bloom-filter) joins the accepted licences in `deny.toml` and
-`about.toml`, and `deny.toml` ignores RUSTSEC-2026-0319 (`anymap2` is
-unmaintained; matrix-sdk 0.19.1 uses it and has no release without it).
-Both are re-checked when the Matrix crates move.
+Two policy changes came with the SDK: `BSL-1.0` (xxhash-rust, through
+growable-bloom-filter) joined the accepted licences in `deny.toml` and
+`about.toml`, and `deny.toml` ignored RUSTSEC-2026-0319 (`anymap2` is
+unmaintained; matrix-sdk 0.19.1 used it and had no release without it).
+The Matrix crates moved to 0.20.1, which drops `anymap2`, so that ignore
+was removed; 0.20.1 still pulls `chrono` through oauth2 5 (as does the
+pinned GPUI), so `deny.toml` now ignores RUSTSEC-2026-0543 (chrono is
+unmaintained, all versions affected) with that reason. Both are
+re-checked when the pins move.
 
 ### Crates and the boundary
 

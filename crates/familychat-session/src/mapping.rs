@@ -238,7 +238,7 @@ fn timeline_event(event: &EventTimelineItem, own_user: &UserId) -> TimelineEvent
     let (in_reply_to, reactions) = match event.content() {
         TimelineItemContent::MsgLike(msg_like) => (
             msg_like.in_reply_to.as_ref().map(reply_preview),
-            reactions(&msg_like.reactions, own_user),
+            reactions(event.reactions(), own_user),
         ),
         _ => (None, Vec::new()),
     };

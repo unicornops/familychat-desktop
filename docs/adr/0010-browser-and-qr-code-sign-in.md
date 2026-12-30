@@ -30,6 +30,9 @@ when family-chat #239 gives each family a Matrix Authentication Service
   redirect). Its QR flows implement MSC4108's channel only: an MSC4388 QR
   code is refused (`UnsupportedQrCodeType`), although Synapse 1.164
   implements MSC4388's rendezvous (unadvertised, `msc4388_mode`).
+  (The pin has since moved to matrix-sdk 0.20.1, which keeps the OAuth API
+  and the `local-server` feature; the MSC4108/MSC4388 handling above is
+  the 0.19.1-era analysis.)
 
 ## Decision
 

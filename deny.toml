@@ -5,10 +5,19 @@ all-features = true
 version = 2
 # All "unmaintained" advisories in crates the pinned GPUI pulls in, the same
 # ones Zmail carries; none has a repo-local replacement. Each is re-checked
-# when the Zed pin moves (docs/upstream/zed.md). The one matrix-sdk entry is
-# re-checked when the Matrix crates move.
+# when the Zed pin moves (docs/upstream/zed.md).
 ignore = [
-    { id = "RUSTSEC-2026-0319", reason = "anymap2 is pulled by the pinned matrix-sdk 0.19.1 (its client's type map) with no maintained version in that release; re-check when the Matrix crates move" },
+    # FLAGGED FOR HUMAN REVIEW (see the PR description): chrono is
+    # unmaintained and RUSTSEC-2026-0543 affects every released version, so
+    # no upgrade clears it. It enters the graph from two places neither of
+    # which is repo-local: the pinned GPUI git tag (gpui, gpui_linux/macos/
+    # windows/web and scheduler) and oauth2 5 via matrix-sdk 0.20.1.
+    # matrix-sdk-ui dropped chrono in 0.20.1, and familychat-core's own use
+    # (timeline day dividers) could migrate to jiff/time, but neither removes
+    # chrono from the graph while GPUI and oauth2 still pull it, so the
+    # advisory cannot be cleared by a repo-local migration alone. Re-check
+    # when the Zed pin moves or matrix-sdk drops oauth2 5.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained with no fixed release (all versions affected); it is pulled by the pinned GPUI git tag (gpui, scheduler) and by oauth2 5 via matrix-sdk 0.20.1, neither repo-local, so no repo-local upgrade or migration clears it; re-check when the Zed pin moves or the Matrix crates drop oauth2 5" },
     { id = "RUSTSEC-2024-0436", reason = "paste is pulled transitively by the pinned GPUI image stack (image, exr, pulp) and has no safe repo-local replacement yet" },
     { id = "RUSTSEC-2026-0192", reason = "ttf-parser is pulled transitively by the pinned GPUI font stack (cosmic-text, fontdb) and has no safe repo-local replacement yet" },
     { id = "RUSTSEC-2026-0206", reason = "rustybuzz is pulled transitively by the pinned GPUI SVG stack (usvg) and has no safe repo-local replacement yet" },
