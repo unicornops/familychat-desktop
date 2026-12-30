@@ -38,7 +38,8 @@ Three things shape it:
 The client is built (`account::build_client`) with the settings Element X
 Android builds its client with on matrix-sdk 0.19 (read from its public
 `RustMatrixClientFactory` and the SDK's FFI `ClientBuilder` defaults;
-nothing copied):
+nothing copied; the pin has since moved to 0.20.1 without re-deriving
+these settings):
 
 | Setting | Element X | Family Chat | Why |
 | --- | --- | --- | --- |
@@ -165,7 +166,7 @@ is left alone (Family Chat has no person-to-person verification yet), and
 a request that arrives with no window listening is declined.
 
 A request to confirm this device can be lost on either side at the pinned
-SDK, and nothing reports it:
+SDK, and nothing reports it (0.19.1-era analysis; the pin is now 0.20.1):
 - **Sending:** matrix-sdk 0.19.1 sends it only to the account's devices
   this one knows as signed by the identity. So the session asks the
   server for the account's keys first (`request_user_identity`, a
@@ -255,7 +256,10 @@ moment, and four messages (three on Synapse, one on Palpo) were stored
 as `m.room.message` with their text. Palpo also remembers per connection
 which state events it has sent, whether or not the client got the answer,
 so a lost answer can keep an `m.room.encryption` from ever being sent
-again on that connection. The decision, fail-closed, in
+again on that connection. (Fixed upstream in matrix-sdk 0.20.1 —
+RUSTSEC-2026-0704 — which records the encryption `create_room` asked for;
+the fail-closed check below stays as defence in depth.) The decision,
+fail-closed, in
 `familychat-session`'s `messaging`:
 
 - A room made encrypted has the `m.room.encryption` content its

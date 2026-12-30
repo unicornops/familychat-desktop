@@ -117,7 +117,7 @@ impl Failure {
     pub(crate) fn from_build(error: &ClientBuildError) -> Self {
         match error {
             ClientBuildError::SlidingSyncVersion(
-                VersionBuilderError::NativeVersionIsUnset
+                VersionBuilderError::UnstableVersionIsUnset
                 | VersionBuilderError::MissingVersionsResponse,
             ) => Self::NotSupported,
             ClientBuildError::Http(http) => Self::from_http(http),

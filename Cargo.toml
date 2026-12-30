@@ -49,20 +49,20 @@ keyring = { version = "3.6.3", features = ["apple-native", "windows-native", "sy
 # The SDK's store cipher (ChaCha20-Poly1305, keys hashed with keyed
 # BLAKE3), for the identifying values in the app store (ADR 0003). Pinned
 # exactly, and moved with the other Matrix crates (PLAN.md, section 4).
-matrix-sdk-store-encryption = "=0.19.1"
+matrix-sdk-store-encryption = "=0.20.1"
 # The Matrix client (ADR 0005): pinned exactly and moved together with
 # matrix-sdk-ui, matrix-sdk-store-encryption and ruma (PLAN.md, section 4).
 # Only what Family Chat uses: end-to-end encryption, the SQLite stores
 # (SQLite built from source, as rusqlite's `bundled` does) and rustls with
 # aws-lc-rs. No automatic room key forwarding (key requests to other
 # devices are left to verification and backup, Phase 8), no native TLS.
-matrix-sdk = { version = "=0.19.1", default-features = false, features = ["bundled-sqlite", "e2e-encryption", "qrcode", "rustls-aws-lc-rs", "sqlite"] }
+matrix-sdk = { version = "=0.20.1", default-features = false, features = ["bundled-sqlite", "e2e-encryption", "qrcode", "rustls-aws-lc-rs", "sqlite"] }
 # SyncService, RoomListService and Timeline, on the same TLS provider.
-matrix-sdk-ui = { version = "=0.19.1", default-features = false, features = ["rustls-aws-lc-rs"] }
+matrix-sdk-ui = { version = "=0.20.1", default-features = false, features = ["rustls-aws-lc-rs"] }
 # Matrix identifiers for familychat-core's view models: the ruma matrix-sdk
-# 0.19.1 uses, without its API or events features. Moved with the Matrix
+# 0.20.1 uses, without its API or events features. Moved with the Matrix
 # crates.
-ruma = { version = "=0.17.2", default-features = false }
+ruma = { version = "=0.18.0", default-features = false }
 # The terminal UI's drawing, on its crossterm backend; no optional widgets
 # or macros.
 ratatui = { version = "0.30.2", default-features = false, features = ["crossterm_0_29"] }
@@ -71,16 +71,17 @@ ratatui = { version = "0.30.2", default-features = false, features = ["crossterm
 # on the same crossterm backend; no search (regex) or serde.
 ratatui-textarea = { version = "0.9.4", default-features = false, features = ["crossterm"] }
 # HTTP for the live homeserver harness's test client
-# (familychat-test-support); the line matrix-sdk 0.19 uses, on rustls with
+# (familychat-test-support); the line matrix-sdk 0.20 uses, on rustls with
 # its default aws-lc-rs provider. No system proxy, cookies or native TLS.
 reqwest = { version = "0.13.5", default-features = false, features = ["http2", "json", "rustls"] }
 rust-embed = { version = "8", features = ["interpolate-folder-path"] }
 # The app store (ADR 0003). libsqlite3-sys links SQLite once per build, so
-# this must stay on the line matrix-sdk-sqlite uses (0.19.1 requires
-# `^0.40.2`, libsqlite3-sys 0.38): move it only with the Matrix crates.
+# this must stay on the line matrix-sdk-sqlite uses (0.20.1 requires
+# `^0.41.1`, libsqlite3-sys 0.39, which bundles the patched SQLite 3.54):
+# move it only with the Matrix crates.
 # `bundled` builds SQLite from source on every OS, as matrix-sdk's
 # `bundled-sqlite` will from Phase 3.
-rusqlite = { version = "0.40.2", features = ["bundled"] }
+rusqlite = { version = "0.41.1", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"

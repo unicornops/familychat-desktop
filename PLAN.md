@@ -63,13 +63,13 @@ Version decisions to confirm in Phase 0 (checked November 4, 2026):
 | Input | Version | Note |
 | --- | --- | --- |
 | Zed (GPUI) | `v1.27.0` (stable, released November 4, 2026) | toolchain `1.98.1`. Its `[patch.crates-io]` now takes `async-task` from `zed-industries/async-task` (zmail's tag used smol-rs) and adds `khronos-egl`; mirror the ones GPUI's runtime uses. zmail's deviation to Zed PR #62379 was for its web renderer and does **not** apply here. |
-| matrix-sdk, matrix-sdk-ui | `0.19.1` (September 2026), MSRV 1.96 | breaking changes most releases: pin `=0.19.x`, move all matrix crates together |
-| reqwest | `0.13` | what matrix-sdk 0.19 uses (zmail is on 0.12) |
-| rusqlite | `0.40` line, only if used directly | `libsqlite3-sys` links SQLite once per build, so any direct use must match `matrix-sdk-sqlite` (zmail's 0.41 and SQLCipher do not fit) |
+| matrix-sdk, matrix-sdk-ui | `0.20.1` (December 2026), MSRV 1.96 | breaking changes most releases: pin `=0.20.x`, move all matrix crates together. 0.20.1 is the first release with the RUSTSEC-2026-0699..0704 fixes; it uses ruma 0.18, vodozemac 0.11.2 and rusqlite 0.41 |
+| reqwest | `0.13` | what matrix-sdk 0.20 uses (zmail is on 0.12) |
+| rusqlite | `0.41` line, only if used directly | `libsqlite3-sys` links SQLite once per build, so any direct use must match `matrix-sdk-sqlite` (0.20.1 requires `^0.41.1`, libsqlite3-sys 0.39 with the patched SQLite 3.54) |
 | TLS | rustls with aws-lc-rs (matrix-sdk's `rustls-aws-lc-rs`) | same provider family zmail already accepts in `deny.toml` |
 | ratatui, crossterm, ratatui-textarea | `0.30.2`, `0.29`, `0.9.4` | as zmail |
 | keyring | `3.6.3` | as zmail; `4.2` exists, evaluate for both apps together |
-| ammonia | `4.2.4` | Matrix HTML sanitiser |
+| ammonia | `4.2.8` | Matrix HTML sanitiser; 4.2.7+ fixes RUSTSEC-2026-0533 and RUSTSEC-2026-0716 |
 | rqrr | `0.11` | decoding a pasted or dropped QR image, pure Rust |
 | interprocess | `2.4` | local socket for single-instance hand-off |
 

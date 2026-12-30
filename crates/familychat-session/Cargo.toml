@@ -17,7 +17,7 @@ matrix-sdk.workspace = true
 # The attachment decryptor for encrypted media (`media`), which matrix-sdk
 # does not re-export. Already in the graph under matrix-sdk; pinned exactly
 # and moved with the other Matrix crates.
-matrix-sdk-base = { version = "=0.19.1", default-features = false, features = ["e2e-encryption"] }
+matrix-sdk-base = { version = "=0.20.1", default-features = false, features = ["e2e-encryption"] }
 matrix-sdk-ui.workspace = true
 # The MIME type a file is sent with, as the SDK's attachment API takes it.
 # Already in the graph under matrix-sdk.

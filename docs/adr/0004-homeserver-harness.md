@@ -131,7 +131,7 @@ and the clients:
 - `edge_client` trusts only the harness CA (no system or bundled roots),
   resolves only the harness hostnames, all to the front end, and fails any
   other name, is HTTPS-only, and never follows redirects or uses a proxy.
-  It is reqwest 0.13 on rustls, the line matrix-sdk 0.19 uses, so Phase 3
+  It is reqwest 0.13 on rustls, the line matrix-sdk 0.20 uses, so Phase 3
   can hand the same client to the SDK.
 - `HomeserverHarness` creates members and suspends them through the admin
   API, mints login tokens, registers through the token gate, signs in, and

@@ -29,8 +29,8 @@ Two constraints shape the design:
 
 - matrix-sdk's crypto store must have exactly one writer, so two Family
   Chat processes must never open the same profile at once.
-- `libsqlite3-sys` links SQLite once per build. matrix-sdk-sqlite 0.19.1
-  requires `rusqlite ^0.40.2` (libsqlite3-sys 0.38) with plain SQLite, so
+- `libsqlite3-sys` links SQLite once per build. matrix-sdk-sqlite 0.20.1
+  requires `rusqlite ^0.41.1` (libsqlite3-sys 0.39) with plain SQLite, so
   the app store uses that line too, and whatever SQLite the app store gets,
   the SDK's stores get.
 
@@ -103,7 +103,7 @@ entry (`familychat_security::keychain::KeychainEntry`):
 `familychat.sqlite3` is plain SQLite (rusqlite 0.40, `bundled`, so every
 OS builds the same SQLite from source, as matrix-sdk's `bundled-sqlite`
 will). Identifying values are encrypted with matrix-sdk's own
-`StoreCipher` (`matrix-sdk-store-encryption` =0.19.1), the construction
+`StoreCipher` (`matrix-sdk-store-encryption` =0.20.1), the construction
 matrix-sdk-sqlite uses for every value in the SDK's stores:
 
 - The cipher's keys (a ChaCha20-Poly1305 key and a MAC key seed) are

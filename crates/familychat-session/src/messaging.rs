@@ -634,6 +634,7 @@ pub(crate) async fn server_defaults(client: &Client) -> ServerDefaults {
     let fetched = async {
         let response = client
             .http_client()
+            .raw()
             .get(url)
             .timeout(WELL_KNOWN_TIMEOUT)
             .send()

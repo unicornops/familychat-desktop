@@ -388,7 +388,7 @@ async fn restored_client(
         &sdk_dir,
         &cache_dir,
         &passphrase,
-        VersionBuilder::DiscoverNative,
+        VersionBuilder::DiscoverUnstable,
     )
     .await
     {
@@ -396,9 +396,9 @@ async fn restored_client(
         Err(error) => match Failure::from_build(&error) {
             Failure::NotSupported => return Err(OpenError::NotSupported),
             // No network: open what is stored. The account was syncing
-            // before (it could not have been signed in otherwise), so
-            // native sliding sync is assumed until the server says
-            // otherwise.
+            // before (it could not have been signed in otherwise), so the
+            // unstable (MSC4186) sliding sync is assumed until the server
+            // says otherwise.
             Failure::Unreachable | Failure::RateLimited(_) => {
                 info!(account = %params.id, "the homeserver can't be reached; opening the account offline");
                 let client = build_client(
@@ -406,7 +406,7 @@ async fn restored_client(
                     &sdk_dir,
                     &cache_dir,
                     &passphrase,
-                    VersionBuilder::Native,
+                    VersionBuilder::Unstable,
                 )
                 .await
                 .map_err(|error| OpenError::Client(error.to_string()))?;
